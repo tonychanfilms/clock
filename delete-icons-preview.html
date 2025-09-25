@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>删除图标选择器</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        .icon-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .icon-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .icon-preview {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .icon-code {
+            background-color: #f5f5f5;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+            word-break: break-all;
+        }
+        .instructions {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: monospace;
+        }
+        .apply-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin-top: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .apply-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>删除图标选择器</h1>
+    
+    <div class="icons-grid">
+        <!-- 垃圾桶类图标 -->
+        <div class="icon-item">
+            <span class="icon-preview">🗑️</span>
+            <div class="icon-code">🗑️</div>
+            <button class="apply-btn" data-icon="🗑️">应用此图标</button>
+        </div>
+        
+        <div class="icon-item">
+            <span class="icon-preview">🗑</span>
+            <div class="icon-code">🗑</div>
+            <button class="apply-btn" data-icon="🗑">应用此图标</button>
+        </div>
+        
+        <div class="icon-item">
+            <span class="icon-preview">🚮</span>
+            <div class="icon-code">🚮</div>
+            <button class="apply-btn" data-icon="🚮">应用此图标</button>
+        </div>
+        
+        <!-- 叉号类图标 -->
+        <div class="icon-item">
+            <span class="icon-preview">❌</span>
+            <div class="icon-code">❌</div>
+            <button class="apply-btn" data-icon="❌">应用此图标</button>
+        </div>
+        
+        <div class="icon-item">
+            <span class="icon-preview">✖️</span>
+            <div class="icon-code">✖️</div>
+            <button class="apply-btn" data-icon="✖️">应用此图标</button>
+        </div>
+        
+        <div class="icon-item">
+            <span class="icon-preview">❎</span>
+            <div class="icon-code">❎</div>
+            <button class="apply-btn" data-icon="❎">应用此图标</button>
+        </div>
+        
+        <!-- 其他删除相关图标 -->
+        <div class="icon-item">
+            <span class="icon-preview">🗙</span>
+            <div class="icon-code">🗙</div>
+            <button class="apply-btn" data-icon="🗙">应用此图标</button>
+        </div>
+        
+        <div class="icon-item">
+            <span class="icon-preview">🗡️</span>
+            <div class="icon-code">🗡️</div>
+            <button class="apply-btn" data-icon="🗡️">应用此图标</button>
+        </div>
+        
+        <div class="icon-item">
+            <span class="icon-preview">🔪</span>
+            <div class="icon-code">🔪</div>
+            <button class="apply-btn" data-icon="🔪">应用此图标</button>
+        </div>
+        
+        <div class="icon-item">
+            <span class="icon-preview">💥</span>
+            <div class="icon-code">💥</div>
+            <button class="apply-btn" data-icon="💥">应用此图标</button>
+        </div>
+        
+        <div class="icon-item">
+            <span class="icon-preview">🔥</span>
+            <div class="icon-code">🔥</div>
+            <button class="apply-btn" data-icon="🔥">应用此图标</button>
+        </div>
+        
+        <div class="icon-item">
+            <span class="icon-preview">🧨</span>
+            <div class="icon-code">🧨</div>
+            <button class="apply-btn" data-icon="🧨">应用此图标</button>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <h2>应用所选图标</h2>
+        <p>点击上方的"应用此图标"按钮，系统会自动更新 <code>script.js</code> 和 <code>index.html</code> 文件中的删除图标。</p>
+        
+        <p>如果您想手动修改，可以按照以下步骤操作：</p>
+        
+        <h3>1. 修改 index.html 文件</h3>
+        <pre><code>// 将每个闹钟项中的删除图标替换为您选择的图标
+&lt;button class="delete-alarm-btn"&gt;您选择的图标&lt;/button&gt;</code></pre>
+        
+        <h3>2. 修改 script.js 文件</h3>
+        <pre><code>// 找到这段代码并替换图标
+const deleteButton = document.createElement('button');
+deleteButton.classList.add('delete-alarm-btn');
+deleteButton.textContent = '您选择的图标';
+deleteButton.style.verticalAlign = 'middle';</code></pre>
+    </div>
+    
+    <script>
+        // 获取所有应用按钮
+        const applyButtons = document.querySelectorAll('.apply-btn');
+        
+        // 为每个按钮添加点击事件
+        applyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const selectedIcon = this.getAttribute('data-icon');
+                alert(`您已选择图标: ${selectedIcon}\n\n系统将在您确认后自动更新相关文件。`);
+                
+                // 在实际应用中，这里会调用后端API来更新文件
+                // 由于这是静态预览页面，我们只显示提示信息
+                console.log(`用户选择了图标: ${selectedIcon}`);
+            });
+        });
+    </script>
+</body>
+</html>

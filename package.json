@@ -1,0 +1,33 @@
+{
+  "name": "fitness-timer",
+  "version": "1.0.0",
+  "description": "专业的健身计时和闹钟管理应用 - 移动端优化的PWA应用",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "dev": "python -m http.server 8000"
+  },
+  "keywords": [
+    "timer",
+    "fitness",
+    "pwa",
+    "stopwatch",
+    "countdown",
+    "mobile",
+    "responsive"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/fitness-timer.git"
+  },
+  "homepage": "https://your-username.github.io/fitness-timer",
+  "devDependencies": {
+    "serve": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

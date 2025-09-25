@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="健身计时器">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="msapplication-TileColor" content="#121212">
+    <meta name="msapplication-config" content="none">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>健身计时器</title>
+    <link rel="stylesheet" href="styles.css?v=20231110.25">
+    <!-- 内联样式 - 优化移动端显示 -->
+    <style>
+        /* 确保所有闹钟项正确布局 */
+        .alarms-list {
+            width: 100%;
+        }
+        
+        .alarms-list > .alarm-item {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important; /* 改为两端对齐 */
+            position: relative !important;
+            width: 100% !important;
+            background-color: var(--bg-tertiary) !important;
+            border-radius: 16px !important;
+            padding: 20px !important;
+            margin-bottom: 15px !important;
+            border: 1px solid var(--border-color) !important;
+        }
+        
+        .alarms-list > .alarm-item .alarm-time {
+            font-size: 3.5rem !important;
+            font-weight: 300 !important;
+            color: var(--text-primary) !important;
+            transition: color 0.3s ease !important;
+            flex: 1 !important; /* 允许时间元素伸缩 */
+            text-align: center !important;
+            margin: 0 15px !important;
+        }
+        
+        /* 确保主题切换不影响布局 */
+        [data-theme="light"] .alarms-list > .alarm-item,
+        [data-theme="dark"] .alarms-list > .alarm-item {
+            justify-content: space-between !important; /* 保持两端对齐 */
+        }
+        
+        [data-theme="light"] .alarms-list > .alarm-item .alarm-time,
+        [data-theme="dark"] .alarms-list > .alarm-item .alarm-time {
+            flex: 1 !important;
+        }
+        
+        /* 移动端触摸优化 */
+        @media (max-width: 480px) {
+            .alarms-list > .alarm-item {
+                padding: 12px 16px !important;
+                margin-bottom: 10px !important;
+            }
+            
+            .alarms-list > .alarm-item .alarm-time {
+                font-size: 2.2rem !important;
+                margin: 0 10px !important;
+            }
+        }
+        
+        /* 超小屏幕优化 */
+        @media (max-width: 320px) {
+            .alarms-list > .alarm-item .alarm-time {
+                font-size: 2rem !important;
+                margin: 0 8px !important;
+            }
+        }
+    </style>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+    <div class="container">
+
+        <!-- 闹钟标题区域 -->
+        <div class="alarms-header">
+            <h2>健身计时器</h2>
+            <div class="header-controls">
+                <button class="settings-btn">...</button>
+            </div>
+        </div>
+
+        <!-- 控制按钮区域 -->
+        <div class="sequence-controls">
+            <button class="start-pause-btn" id="startPauseBtn">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">开始计时</span>
+            </button>
+            
+            <button class="reset-sequence-btn" id="resetSequenceBtn" disabled>
+                <span class="btn-icon">↺</span>
+                <span class="btn-text">重置</span>
+            </button>
+        </div>
+
+        <!-- 闹钟列表 -->
+        <div class="alarms-list">
+            <!-- 闹钟项将由 JavaScript 动态渲染 -->
+        </div>
+
+        <!-- 添加闹钟按钮 -->
+        <button class="add-alarm-btn">
+            <div class="plus-icon">+</div>
+        </button>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="alarmSound" preload="auto">
+        <source src="alarm.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js?v=20231110.25"></script>
+</body>
+</html>
